@@ -1,0 +1,134 @@
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/launches/
+!.vscode/ipynb-dag-linter.json
+
+# Jupyter Notebook
+ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.ipynb_checkpoints/
+*.ipynb_checkpoints
+*.ipynb_checkpoints*
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.dll
+*.sl
+*.swp
+*.DS_Store
+.ipynb_history
+
+# PyCharm
+.idea/
+*.iml
+*.pytest_cache/
+__pycache__/
+_trial_temp/
+.project
+.pytest_cache/
+.tox/
+
+# Git
+.git/
+.gitignore
+.gitmodules
+
+# Conda
+env/
+.env/
+
+# JupyterLab
+.lab/
+.ipynb_checkpoints/
+
+# pyenv
+.python-version
+
+# poetry
+.venv/
+
+# build
+build/
+dist/
+
+# mypy and pylint
+.mypy_cache/
+.pylint.d/
+.pytest.d/
+
+# flake8
+.flake8
+.flake8rc
+
+# pytype
+.pytype/
+
+# pytest
+.pytest_cache/
+
+# pyright
+.pyrightconfig
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Spyder
+.spyderproject
+.spyproject
+
+# Rope
+.ropeproject
+
+# mkdocs
+.venv
+
+# npm
+node_modules/
+notebooks/
+
+# python virtualenv
+.venv
+
+# IPython
+profile_*/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+#   According to pipenv, all env files should be included
+#   in the global gitignore. Also, Pipfile.lock should be
+#   included since it stores the exact versions of dependencies
+#   in the current environment.
+#   reference: https://github.com/pypa/pipfile#pipfile
+#
+#   However, in case a project is stored in a subdirectory
+#   (e.g. a git submodule), .venv should be included to prevent
+#   pipenv from automatically creating a virtualenv in the root
+#   directory.
+#
+#   Also, including Pipfile.lock in the global gitignore could
+#   be dangerous: https://github.com/pypa/pipfile/issues/1398
+#
+#   Also, the following are automatically created by pipenv and
+#   don't need to be included:
+#     - Pipfile.lock
+#     - Pipfile.lock.backup
+#     - Pipfile -- it's possible to recreate this with `pipenv install`
+#
+#pipenv.*
+#!Pipfile.lock
+#!Pipfile.lock.backup
+#.venv/
+#!.venv/bin/python
+#!.venv/bin/activate
+
+# celery beat schedule file
+celerybeat-schedule
