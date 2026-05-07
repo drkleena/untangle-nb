@@ -18,9 +18,32 @@ def lint_notebook(
     ipynb_path: str, rules_config_path: str | None = None
 ) -> LintResult:
     graph = DirectedGraph()
+    parse_violations: list[RuleViolation] = []
 
     for index, (cell_id, source) in enumerate(load_code_cells(ipynb_path)):
-        defs, refs, deleted_refs = analyze_source(source)
+        try:
+            defs, refs, deleted_refs = analyze_source(source)
+        except SyntaxError as error:
+            defs, refs, deleted_refs = set(), set(), set()
+
+            location = ""
+            if error.lineno is not None:
+                location = f" at line {error.lineno}"
+                if error.offset is not None:
+                    location += f", column {error.offset}"
+
+            parse_violations.append(
+                RuleViolation(
+                    code="UNPARSEABLE_CELL",
+                    cell_id=cell_id,
+                    message=(
+                        f"Cell could not be parsed as Python{location}: "
+                        f"{error.msg}"
+                    ),
+                    severity="error",
+                )
+            )
+
         graph.register_cell(
             CellData(
                 cell_id=cell_id,
@@ -76,8 +99,9 @@ def lint_notebook(
         )
         for cell in sorted(result.cells.values(), key=lambda item: item.index)
     ]
+
     rule_settings = load_rule_settings(rules_config_path)
-    result.rule_violations = [
+    useless_rule_violations = [
         RuleViolation(
             code=violation.code,
             cell_id=violation.cell_id,
@@ -85,6 +109,11 @@ def lint_notebook(
             severity=violation.severity,
         )
         for violation in detect_useless_rules(cells_in_order, rule_settings)
+    ]
+
+    result.rule_violations = [
+        *parse_violations,
+        *useless_rule_violations,
     ]
 
     return result

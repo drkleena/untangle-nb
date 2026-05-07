@@ -4,8 +4,12 @@ import ast
 import json
 from dataclasses import dataclass
 from pathlib import Path
+from ipynb_linter.preprocessing import preprocess_jupyter_cell
+
+
 
 RULE_CODES = (
+    "UNPARSEABLE_CELL", # TODO make UNPARSEABLE_CELL an "error" by default, not a warning.
     "USELESS_EMPTY_CELL",
     "USELESS_COMMENT_ONLY_CELL",
     "USELESS_LITERAL_EXPR",
@@ -71,7 +75,14 @@ def detect_useless_rules(
 ) -> list[RuleViolation]:
     violations: list[RuleViolation] = []
 
-    parsed_cells: list[ast.Module] = [ast.parse(source) for _, source, _, _ in cells_in_order]
+    parsed_cells: list[ast.Module | None] = []
+    for _, source, _, _ in cells_in_order:
+        try:
+            source = preprocess_jupyter_cell(source)
+            parsed_cells.append(ast.parse(source))
+        except SyntaxError:
+            parsed_cells.append(None)
+
     downstream_refs_by_idx = _downstream_refs(cells_in_order)
 
     def add(code: str, cell_id: str, message: str) -> None:
@@ -100,6 +111,14 @@ def detect_useless_rules(
     for idx, (cell_id, source, defs, refs) in enumerate(cells_in_order):
         tree = parsed_cells[idx]
         stripped = source.strip()
+
+        if tree is None:
+            add(
+                "UNPARSEABLE_CELL",
+                cell_id,
+                "Cell could not be parsed as Python, so useless-cell checks were skipped.",
+            )
+            continue
 
         if stripped == "":
             add("USELESS_EMPTY_CELL", cell_id, "Cell is empty or whitespace only.")

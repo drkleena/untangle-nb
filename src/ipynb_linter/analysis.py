@@ -3,7 +3,7 @@ from __future__ import annotations
 import ast
 import builtins
 from dataclasses import dataclass
-
+from ipynb_linter.preprocessing import preprocess_jupyter_cell
 
 def _bound_names_from_target(target: ast.expr) -> set[str]:
     names: set[str] = set()
@@ -384,8 +384,14 @@ class _CellSymbolVisitor(ast.NodeVisitor):
 
 
 def analyze_source(source: str) -> tuple[set[str], set[str], set[str]]:
+    source = preprocess_jupyter_cell(source)
+
     tree = ast.parse(source)
     module_bindings = _BindingCollector().collect_statements(tree.body)
     visitor = _CellSymbolVisitor(module_bindings.bound_names)
     visitor.visit(tree)
+
+    # Remove artificial refs introduced by preprocessing IPython/Jupyter syntax.
+    visitor.refs.discard("get_ipython")
+
     return visitor.defs, visitor.refs, visitor.deleted_refs

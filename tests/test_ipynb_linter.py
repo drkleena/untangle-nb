@@ -120,6 +120,23 @@ def test_analyze_source_excludes_function_param_and_builtin_refs() -> None:
     assert deleted_refs == set()
 
 
+def test_clean_ipython_magic_test() -> None:
+    source = "\n".join(
+        [
+            "%load_ext autoreload",
+            "%autoreload 2",
+            "import numpy as np",
+        ]
+    )
+
+    defs, refs, deleted_refs = analyze_source(source)
+
+    assert defs == {"np"}
+    assert refs == set()
+    assert deleted_refs == set()
+
+
+
 def test_directed_graph_builds_edges_and_closure() -> None:
     graph = DirectedGraph()
 

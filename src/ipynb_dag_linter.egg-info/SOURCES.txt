@@ -13,5 +13,6 @@ src/ipynb_linter/graph.py
 src/ipynb_linter/lint.py
 src/ipynb_linter/models.py
 src/ipynb_linter/notebook.py
+src/ipynb_linter/preprocessing.py
 src/ipynb_linter/rules.py
 tests/test_ipynb_linter.py
