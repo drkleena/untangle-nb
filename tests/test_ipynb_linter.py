@@ -285,6 +285,36 @@ def test_lint_notebook_handles_delete_dependency(tmp_path: Path) -> None:
     assert result.cycles == []
 
 
+def test_directional_enforcement_flags_forward_reference(tmp_path: Path) -> None:
+    nb_path = tmp_path / "forward_ref.ipynb"
+    _write_notebook(
+        nb_path,
+        [
+            {
+                "cell_type": "code",
+                "id": "A",
+                "source": ["print(b)\n"],
+            },
+            {
+                "cell_type": "code",
+                "id": "B",
+                "source": ["b = 1\n"],
+            },
+        ],
+    )
+
+    directional_violations = [
+        violation
+        for violation in lint_notebook(str(nb_path)).rule_violations
+        if violation.code == "DIRECTIONAL_ENFORCEMENT"
+    ]
+    assert len(directional_violations) == 1
+    assert directional_violations[0].cell_id == "A"
+    assert directional_violations[0].severity == "warning"
+    assert "b" in directional_violations[0].message
+    assert "B" in directional_violations[0].message
+
+
 def test_cli_prints_json(monkeypatch, capsys, tmp_path: Path) -> None:
     nb_path = tmp_path / "simple.ipynb"
     _write_notebook(

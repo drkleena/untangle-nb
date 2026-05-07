@@ -15,7 +15,8 @@ from ipynb_linter.rules import detect_useless_rules, load_rule_settings
 
 
 def lint_notebook(
-    ipynb_path: str, rules_config_path: str | None = None
+    ipynb_path: str,
+    rules_config_path: str | None = None,
 ) -> LintResult:
     graph = DirectedGraph()
     parse_violations: list[RuleViolation] = []
@@ -64,6 +65,35 @@ def lint_notebook(
         },
     )
 
+    rule_settings = load_rule_settings(rules_config_path)
+
+    directional_violations: list[RuleViolation] = []
+    directional_rule = rule_settings.get("DIRECTIONAL_ENFORCEMENT")
+    if directional_rule is not None and directional_rule.enabled:
+        for cell in sorted(result.cells.values(), key=lambda item: item.index):
+            for name in sorted(cell.refs):
+                definers = sorted(
+                    result.definitions.get(name, set()),
+                    key=lambda cid: result.cells[cid].index,
+                )
+                if not definers:
+                    continue
+
+                if any(result.cells[cid].index < cell.index for cid in definers):
+                    continue
+
+                directional_violations.append(
+                    RuleViolation(
+                        code="DIRECTIONAL_ENFORCEMENT",
+                        cell_id=cell.cell_id,
+                        message=(
+                            f"Cell references '{name}' before it is defined in "
+                            f"later cell(s): {', '.join(definers)}."
+                        ),
+                        severity=directional_rule.severity,
+                    )
+                )
+
     for name, definers in sorted(graph.definitions.items()):
         if len(definers) > 1:
             result.multiple_definitions.append(
@@ -100,7 +130,6 @@ def lint_notebook(
         for cell in sorted(result.cells.values(), key=lambda item: item.index)
     ]
 
-    rule_settings = load_rule_settings(rules_config_path)
     useless_rule_violations = [
         RuleViolation(
             code=violation.code,
@@ -113,6 +142,7 @@ def lint_notebook(
 
     result.rule_violations = [
         *parse_violations,
+        *directional_violations,
         *useless_rule_violations,
     ]
 

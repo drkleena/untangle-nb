@@ -1,5 +1,6 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from "vue";
+import { VisualStudioCode } from "@dev.icons/vue";
 
 const navScrolled = ref(false);
 const copied = ref(false);
@@ -10,7 +11,7 @@ let observer;
 const cleanupRevealListeners = [];
 
 const handleCopy = async () => {
-  const cmd = "uv tool install untangle-nb";
+  const cmd = "uv pip install untangle-nb";
   const succeed = () => {
     copied.value = true;
     copyLabel.value = "Copied";
@@ -71,6 +72,7 @@ onMounted(() => {
     a.addEventListener("click", clickHandler);
     cleanupRevealListeners.push(() => a.removeEventListener("click", clickHandler));
   });
+
 });
 
 onBeforeUnmount(() => {
@@ -89,25 +91,17 @@ onBeforeUnmount(() => {
     <div :class="['nav-wrap', { scrolled: navScrolled }]">
       <nav class="nav">
         <a href="#" class="nav-mark">
-          <svg viewBox="0 0 60 60" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <g stroke="#14110E" stroke-width="2.4">
-              <path d="M 8 30 C 11 16, 26 16, 26 30 C 26 44, 14 44, 14 30 C 14 22, 26 22, 30 30" stroke="#C8401D" />
-              <line x1="30" y1="30" x2="52" y2="30" />
-            </g>
-            <circle cx="38" cy="30" r="2.4" fill="#14110E" />
-            <circle cx="46" cy="30" r="2.4" fill="#14110E" />
-            <circle cx="52" cy="30" r="2.4" fill="#14110E" />
-          </svg>
-          <span>unt<em>a</em>ngle</span>
+          <span>untangle</span>
         </a>
-        <div class="nav-links">
-          <a href="#features">Rules</a>
-          <a href="#">Docs</a>
-          <a href="#">GitHub</a>
-          <a href="#">Changelog</a>
-        </div>
         <div class="nav-cta">
-          <span class="stars">2.4k</span>
+          <a href="#" class="github-link" aria-label="GitHub stars">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 2C6.477 2 2 6.589 2 12.248c0 4.527 2.865 8.367 6.839 9.722.5.094.683-.223.683-.496 0-.246-.01-.898-.014-1.762-2.782.617-3.369-1.372-3.369-1.372-.455-1.183-1.11-1.498-1.11-1.498-.908-.635.069-.622.069-.622 1.004.073 1.532 1.054 1.532 1.054.892 1.565 2.341 1.113 2.91.851.09-.666.349-1.113.636-1.369-2.221-.259-4.555-1.137-4.555-5.06 0-1.118.39-2.033 1.03-2.75-.104-.26-.446-1.303.098-2.716 0 0 .84-.276 2.75 1.05A9.356 9.356 0 0 1 12 7.6c.85.004 1.706.117 2.505.343 1.909-1.326 2.748-1.05 2.748-1.05.546 1.413.203 2.456.1 2.716.64.717 1.028 1.632 1.028 2.75 0 3.932-2.337 4.798-4.566 5.052.359.317.679.941.679 1.896 0 1.368-.012 2.47-.012 2.807 0 .275.18.594.688.494C19.138 20.61 22 16.774 22 12.248 22 6.589 17.523 2 12 2Z"
+              />
+            </svg>
+            <span class="stars">2.4k</span>
+          </a>
           <a href="#install" class="install-btn">Install</a>
         </div>
       </nav>
@@ -136,77 +130,17 @@ onBeforeUnmount(() => {
             </button>
           </div>
         </div>
-        <p class="install-alt">Or run it once without installing.</p>
       </div>
 
       <div class="hero-visual">
-        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-label="Tangled thread resolving into a directed acyclic graph">
-          <g fill="none" stroke="#C8401D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-            <path
-              class="thread-tangle"
-              d="
-                M 50 110
-                C 80 60, 150 130, 110 80
-                C 80 50, 150 50, 130 110
-                C 110 160, 60 90, 110 70
-                C 165 50, 100 165, 160 130
-                C 215 105, 140 50, 195 80
-                C 220 92, 195 145, 220 145
-                C 240 158, 240 175, 215 188"
-            />
-          </g>
-
-          <g stroke="#14110E" stroke-width="2" fill="none" stroke-linecap="round">
-            <line class="dag-edge" style="animation-delay: 2.3s" x1="215" y1="188" x2="265" y2="188" />
-            <line class="dag-edge" style="animation-delay: 2.5s" x1="265" y1="188" x2="310" y2="232" />
-            <line class="dag-edge" style="animation-delay: 2.6s" x1="265" y1="188" x2="310" y2="188" />
-            <line class="dag-edge" style="animation-delay: 2.7s" x1="310" y1="232" x2="355" y2="232" />
-            <line class="dag-edge" style="animation-delay: 2.8s" x1="310" y1="188" x2="355" y2="232" />
-            <line class="dag-edge" style="animation-delay: 2.9s" x1="215" y1="188" x2="265" y2="252" />
-            <line class="dag-edge" style="animation-delay: 3s" x1="265" y1="252" x2="310" y2="232" />
-          </g>
-          <g>
-            <circle class="dag-node" style="animation-delay: 2.4s" cx="215" cy="188" r="6" fill="#14110E" />
-            <circle class="dag-node" style="animation-delay: 2.6s" cx="265" cy="188" r="6" fill="#14110E" />
-            <circle class="dag-node" style="animation-delay: 2.8s" cx="310" cy="188" r="6" fill="#14110E" />
-            <circle class="dag-node" style="animation-delay: 2.9s" cx="310" cy="232" r="6" fill="#14110E" />
-            <circle class="dag-node" style="animation-delay: 3s" cx="265" cy="252" r="6" fill="#14110E" />
-            <circle class="dag-node terminal" style="animation-delay: 3.2s" cx="355" cy="232" r="6" fill="#C8401D" />
-          </g>
-
-          <g font-family="Fraunces, serif" font-style="italic" font-size="13" fill="#9A8F7F">
-            <text x="50" y="220">before</text>
-            <text x="320" y="280">after</text>
-          </g>
-          <g stroke="#9A8F7F" stroke-width="0.6">
-            <line x1="50" y1="226" x2="100" y2="226" />
-            <line x1="320" y1="286" x2="356" y2="286" />
-          </g>
-
-          <g fill="none" stroke="#D6CDB9" stroke-width="0.6">
-            <line x1="20" y1="20" x2="20" y2="40" />
-            <line x1="20" y1="20" x2="40" y2="20" />
-            <line x1="380" y1="20" x2="380" y2="40" />
-            <line x1="380" y1="20" x2="360" y2="20" />
-            <line x1="20" y1="380" x2="20" y2="360" />
-            <line x1="20" y1="380" x2="40" y2="380" />
-            <line x1="380" y1="380" x2="380" y2="360" />
-            <line x1="380" y1="380" x2="360" y2="380" />
-          </g>
-        </svg>
+        <video class="hero-video" autoplay muted loop playsinline>
+          <source src="/cycle-dag.mp4" type="video/mp4" />
+        </video>
       </div>
     </header>
 
     <section class="features-section" id="features">
       <div class="container">
-        <div class="section-head">
-          <div class="num reveal">§ 01 / Rules</div>
-          <h2 class="reveal d1">Three quiet <em>guarantees.</em></h2>
-          <p class="lede reveal d2">
-            Untangle has no opinions you did not sign up for. Every rule earns its place by catching a real class of bug — not a stylistic preference.
-          </p>
-        </div>
-
         <div class="features">
           <div class="feature reveal">
             <span class="feature-num">i.</span>
@@ -232,14 +166,8 @@ onBeforeUnmount(() => {
             </svg>
             <h3><em>DAG</em> enforcement</h3>
             <p>
-              Every cell must read variables that came before it in the file. No forward references. No cycles. Verified by parsing the AST — your kernel
-              never runs.
+              Every cell must read variables that came before it in the file. No forward references. No cycles. Verified by parsing the AST
             </p>
-            <ul class="rules">
-              <li>F001 — undefined name</li>
-              <li>F002 — read before write</li>
-              <li>F003 — out-of-order execution</li>
-            </ul>
           </div>
 
           <div class="feature reveal d1">
@@ -252,14 +180,7 @@ onBeforeUnmount(() => {
             </svg>
             <h3>Cycle <em>detection</em></h3>
             <p>
-              If two cells depend on each other, Untangle finds the loop, draws it, and tells you which cell to move. Restart-and-run-all becomes a
-              contract, not a hope.
-            </p>
-            <ul class="rules">
-              <li>C001 — direct cycle</li>
-              <li>C002 — transitive cycle</li>
-              <li>C003 — self-reference across cells</li>
-            </ul>
+              Untangle detects circular cell dependencies and shows which cells are involved, so you can break loops before they cause rerun failures. Restart-and-run-all becomes predictable, not fragile.            </p>
           </div>
 
           <div class="feature reveal d2">
@@ -276,15 +197,26 @@ onBeforeUnmount(() => {
             </svg>
             <h3>Hygiene <em>checks</em></h3>
             <p>
-              Outputs cleared. Imports at the top. No <code style="font-family: var(--mono); font-size: 14px">!pip install</code> mid-file. All
-              configurable, with reasonable defaults that stay out of your way.
-            </p>
-            <ul class="rules">
-              <li>H001 — uncleared output</li>
-              <li>H002 — late import</li>
-              <li>H003 — shell install in cell</li>
-            </ul>
+              Untangle catches empty cells, unused imports, dead branches, repeated assignments, parse errors, and out-of-order execution before they pile up.            </p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vscode-section" id="vscode">
+      <div class="container">
+        <div class="vscode-card reveal">
+          <div class="vscode-head">
+            <VisualStudioCode class="vscode-logo" :size="18" title="VS Code" />
+            <span class="vscode-label">VS Code integration</span>
+          </div>
+          <h3>Download the extension</h3>
+          <p>
+            Untangle runs inside VS Code and flags notebook issues as you go, so you can fix messy state before your next restart-and-run-all.
+          </p>
+          <a href="https://marketplace.visualstudio.com/" target="_blank" rel="noopener noreferrer" class="vscode-link">
+            View on Visual Studio Marketplace
+          </a>
         </div>
       </div>
     </section>
@@ -429,13 +361,6 @@ a {
   gap: 14px;
 }
 
-.eyebrow::before {
-  content: "";
-  width: 36px;
-  height: 1px;
-  background: var(--vermilion);
-}
-
 h1,
 h2,
 h3,
@@ -486,41 +411,11 @@ h3 em {
   gap: 10px;
 }
 
-.nav-mark svg {
-  width: 30px;
-  height: 30px;
-  flex-shrink: 0;
-}
-
 .nav-mark span {
   font-family: var(--serif);
   font-size: 22px;
   font-weight: 500;
   letter-spacing: -0.025em;
-}
-
-.nav-mark span em {
-  font-style: italic;
-  color: var(--vermilion);
-  font-variation-settings: "opsz" 144, "WONK" 1, "SOFT" 50;
-}
-
-.nav-links {
-  display: flex;
-  gap: 32px;
-  font-family: var(--mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--ink-mute);
-}
-
-.nav-links a {
-  transition: color 150ms ease;
-}
-
-.nav-links a:hover {
-  color: var(--vermilion);
 }
 
 .nav-cta {
@@ -529,19 +424,27 @@ h3 em {
   gap: 12px;
 }
 
+.nav-cta .github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-mute);
+  transition: color 150ms ease;
+}
+
+.nav-cta .github-link:hover {
+  color: var(--ink);
+}
+
+.nav-cta .github-link svg {
+  width: 14px;
+  height: 14px;
+}
+
 .nav-cta .stars {
   font-family: var(--mono);
   font-size: 11px;
-  color: var(--ink-mute);
   letter-spacing: 0.04em;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.nav-cta .stars::before {
-  content: "★";
-  color: var(--ochre);
 }
 
 .nav-cta .install-btn {
@@ -665,88 +568,25 @@ h3 em {
   transition: transform 200ms ease;
 }
 
-.install-alt {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--ink-mute);
-  letter-spacing: 0.04em;
-  margin-top: 16px;
-  max-width: 520px;
-}
-
-.install-alt code {
-  color: var(--ink-soft);
-  background: var(--paper-shadow);
-  padding: 2px 8px;
-  border-radius: 1px;
-}
-
 .hero-visual {
-  aspect-ratio: 1;
+  aspect-ratio: 1.08;
   position: relative;
   width: 100%;
-  max-width: 520px;
+  max-width: 640px;
   justify-self: end;
+  overflow: hidden;
+  border-radius: 0;
+  border: none;
+  background: var(--paper);
+  box-shadow: none;
 }
 
-.hero-visual svg {
+.hero-video {
   width: 100%;
   height: 100%;
-}
-
-.thread-tangle {
-  stroke-dasharray: 1400;
-  stroke-dashoffset: 1400;
-  animation: drawThread 2.2s cubic-bezier(0.65, 0, 0.35, 1) 0.3s forwards;
-}
-
-.dag-edge {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: drawEdge 0.5s ease-out forwards;
-}
-
-.dag-node {
-  opacity: 0;
-  animation: fadeNode 0.4s ease-out forwards;
-  transform-origin: center;
-}
-
-.dag-node.terminal {
-  animation: fadeNode 0.4s ease-out forwards, pulseTerminal 3s ease-in-out 4s infinite;
-}
-
-@keyframes drawThread {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes drawEdge {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes fadeNode {
-  from {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes pulseTerminal {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.35);
-  }
+  display: block;
+  background: var(--paper);
+  object-fit: contain;
 }
 
 .hero-text > * {
@@ -831,23 +671,14 @@ section.features-section {
 
 .features {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--rule);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
 }
 
 .feature {
-  padding: 52px 32px 52px 0;
-  border-right: 1px solid var(--rule);
-  position: relative;
-}
-
-.feature:last-child {
-  border-right: none;
-  padding-right: 0;
-}
-
-.feature:not(:first-child) {
-  padding-left: 32px;
+  padding: 34px 28px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
 }
 
 .feature-num {
@@ -876,36 +707,85 @@ section.features-section {
   font-size: 16px;
   color: var(--ink-soft);
   line-height: 1.55;
-  margin-bottom: 20px;
+  margin-bottom: 0;
   font-variation-settings: "opsz" 14;
 }
 
-.feature .rules {
-  list-style: none;
-  border-top: 1px solid var(--rule);
-  padding-top: 18px;
+section.vscode-section {
+  padding: 110px 0;
+  background: var(--paper);
+  display: flex;
+  align-items: center;
 }
 
-.feature .rules li {
+.vscode-section .container {
   display: flex;
-  gap: 10px;
-  align-items: baseline;
+  justify-content: center;
+  width: 100%;
+}
+
+.vscode-card {
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  padding: 36px 34px;
+  max-width: 760px;
+  width: 100%;
+}
+
+.vscode-label {
   font-family: var(--mono);
   font-size: 11px;
-  color: var(--ink-mute);
-  line-height: 1.6;
-  padding: 4px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--vermilion);
 }
 
-.feature .rules li::before {
-  content: "—";
-  color: var(--vermilion);
+.vscode-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.vscode-logo {
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
+}
+
+.vscode-card h3 {
+  font-size: clamp(30px, 4vw, 44px);
+  margin-bottom: 12px;
+}
+
+.vscode-card p {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  margin-bottom: 24px;
+  max-width: 64ch;
+}
+
+.vscode-link {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 18px;
+  transition: background 150ms ease;
+}
+
+.vscode-link:hover {
+  background: var(--vermilion);
 }
 
 footer {
   padding: 56px 0 32px;
-  background: var(--paper);
+  background: var(--paper-warm);
 }
 
 .footer-inner {
@@ -1021,11 +901,7 @@ footer {
     --gutter: 28px;
   }
 
-  .nav-links {
-    display: none;
-  }
-
-  .nav-cta .stars {
+  .nav-cta .github-link .stars {
     display: none;
   }
 
@@ -1036,8 +912,7 @@ footer {
   }
 
   .hero-visual {
-    justify-self: start;
-    max-width: 380px;
+    display: none;
   }
 
   .section-head {
@@ -1053,13 +928,11 @@ footer {
 
   .features {
     grid-template-columns: 1fr;
-    border-top: none;
+    gap: 14px;
   }
 
   .feature {
-    border-right: none;
-    border-top: 1px solid var(--rule);
-    padding: 44px 0 !important;
+    padding: 28px 22px;
   }
 
   .footer-inner {
@@ -1075,6 +948,14 @@ footer {
 @media (max-width: 520px) {
   section.features-section {
     padding: 80px 0 96px;
+  }
+
+  section.vscode-section {
+    padding: 84px 0;
+  }
+
+  .vscode-card {
+    padding: 24px 20px;
   }
 
   .install {

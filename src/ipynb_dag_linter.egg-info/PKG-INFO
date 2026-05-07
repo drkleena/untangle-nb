@@ -48,6 +48,7 @@ Output is JSON with:
 - `violations.cycles`
 - `violations.multiple_definitions`
 - `violations.rule_violations`: rule code, cell id, message, severity (`warning`/`error`)
+  - Includes `DIRECTIONAL_ENFORCEMENT` warnings for references that only resolve to later cells.
 
 ## Rule Configuration
 

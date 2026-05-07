@@ -10,6 +10,7 @@ from ipynb_linter.preprocessing import preprocess_jupyter_cell
 
 RULE_CODES = (
     "UNPARSEABLE_CELL", # TODO make UNPARSEABLE_CELL an "error" by default, not a warning.
+    "DIRECTIONAL_ENFORCEMENT",
     "USELESS_EMPTY_CELL",
     "USELESS_COMMENT_ONLY_CELL",
     "USELESS_LITERAL_EXPR",
